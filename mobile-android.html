@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RRC Android Premium Prototype</title>
+    <link rel="stylesheet" href="css/rrc-style.css">
+    <style>
+        body {
+            background: black;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .phone-frame {
+            width: 412px;
+            height: 915px;
+            background: var(--bg);
+            border-radius: 32px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 0 2px #333, 0 0 0 10px #111;
+        }
+
+        .status-bar {
+            height: 36px;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 100;
+        }
+
+        .camera-punch {
+            width: 14px;
+            height: 14px;
+            background: black;
+            border-radius: 50%;
+            position: absolute;
+            left: 24px;
+            top: 11px;
+            z-index: 101;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            padding-bottom: 120px;
+            scrollbar-width: none;
+        }
+
+        .content-area::-webkit-scrollbar { display: none; }
+
+        .nav-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: var(--surface);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--fg-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 64px;
+        }
+
+        .nav-item.active { color: var(--fg); }
+
+        .nav-indicator {
+            width: 64px;
+            height: 32px;
+            background: transparent;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+
+        .nav-item.active .nav-indicator {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 10px var(--accent-glow);
+        }
+
+        .fab {
+            position: absolute;
+            bottom: 100px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            background: var(--accent);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            z-index: 110;
+        }
+
+        .screen { display: none; }
+        .screen.active { display: block; animation: slideUp 0.3s ease-out; }
+
+        .navigation-pill {
+            width: 72px;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.3;
+        }
+
+        /* Material Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            margin-top: 28px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--fg);
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:30</span>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <span>LTE</span>
+                <span>100%</span>
+            </div>
+        </div>
+        <div class="camera-punch"></div>
+
+        <div class="content-area">
+            <!-- Login Screen -->
+            <div id="screen-login" class="screen">
+                <div style="height: 100px;"></div>
+                <div style="width: 72px; height: 72px; background: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; margin-bottom: 24px;">RRC</div>
+                <h1 style="font-size: 40px; line-height: 1; margin-bottom: 12px;">Paddock<br>Authentication</h1>
+                <p class="text-muted" style="margin-bottom: 40px;">Please verify your driver credentials.</p>
+                
+                <div style="margin-bottom: 16px;">
+                    <input type="text" value="alex.rossi@formula.com" placeholder="Email Address" style="width: 100%; background: var(--surface); border: 1px solid var(--border); color: white; padding: 20px; border-radius: 4px; outline: none;">
+                </div>
+                <div style="margin-bottom: 32px;">
+                    <input type="password" value="********" placeholder="Password" style="width: 100%; background: var(--surface); border: 1px solid var(--border); color: white; padding: 20px; border-radius: 4px; outline: none;">
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; height: 56px; border-radius: 28px;" onclick="window.rrcApp.showScreen('home')">Sign In</button>
+            </div>
+
+            <!-- Home Screen -->
+            <div id="screen-home" class="screen active">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+                    <h2 style="font-size: 32px; font-weight: 400;">Dashboard</h2>
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--surface-elevated); border: 1px solid var(--border); overflow: hidden;">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+
+                <div class="card glass" style="background: var(--surface-elevated); border: none; margin-bottom: 24px; border-radius: 28px;">
+                    <div class="text-muted uppercase" style="font-size: 10px; margin-bottom: 8px;">Global Standing</div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px;">
+                        <div style="font-size: 36px; font-weight: 700;">DIAMOND</div>
+                        <div class="badge badge-diamond">TOP 2.5%</div>
+                    </div>
+                    <div style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; margin-bottom: 8px;">
+                        <div style="width: 85%; height: 100%; background: var(--accent); border-radius: 4px;"></div>
+                    </div>
+                    <div class="text-muted" style="font-size: 11px;">0.142s gap to APEX</div>
+                </div>
+
+                <div class="section-header">
+                    <span class="section-title">Telemetry</span>
+                </div>
+                <div id="stats-grid" class="grid grid-cols-3" style="margin-bottom: 24px;">
+                    <!-- Injected by JS -->
+                </div>
+
+                <div class="section-header">
+                    <span class="section-title">Upcoming Races</span>
+                </div>
+                <div id="home-events-list">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div id="screen-leaderboards" class="screen">
+                <h2 style="font-size: 32px; margin-bottom: 24px; font-weight: 400;">Leaderboards</h2>
+                
+                <div id="leaderboard-filters" class="card glass" style="margin-bottom: 24px; border-radius: 20px;">
+                    <!-- Injected by JS -->
+                </div>
+
+                <div id="leaderboard-list">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Events Screen -->
+            <div id="screen-events" class="screen">
+                <h2 style="font-size: 32px; margin-bottom: 24px; font-weight: 400;">Calendar</h2>
+                <div id="events-container">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Profile Screen -->
+            <div id="screen-profile" class="screen">
+                <div id="profile-header" style="text-align: center; margin-bottom: 32px;">
+                    <!-- Injected by JS -->
+                </div>
+
+                <div class="section-header">
+                    <span class="section-title">Achievements</span>
+                </div>
+                <div id="badge-container" class="grid grid-cols-3" style="margin-bottom: 24px;">
+                    <!-- Injected by JS -->
+                </div>
+
+                <div class="section-header">
+                    <span class="section-title">Best Laps</span>
+                </div>
+                <div id="lap-history-list">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <div class="fab" title="Submit Lap Time">📷</div>
+
+        <div class="nav-bar tab-bar">
+            <div class="nav-item tab-btn active" data-screen="home">
+                <div class="nav-indicator">🏠</div>
+                <span>Home</span>
+            </div>
+            <div class="nav-item tab-btn" data-screen="leaderboards">
+                <div class="nav-indicator">🏁</div>
+                <span>Racing</span>
+            </div>
+            <div class="nav-item tab-btn" data-screen="events">
+                <div class="nav-indicator">📅</div>
+                <span>Events</span>
+            </div>
+            <div class="nav-item tab-btn" data-screen="profile">
+                <div class="nav-indicator">👤</div>
+                <span>Profile</span>
+            </div>
+        </div>
+        <div class="navigation-pill"></div>
+    </div>
+
+    <script src="js/rrc-app.js"></script>
+</body>
+</html>

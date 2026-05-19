@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+    /* Brand Tokens - RRC Premium Obsidian & Racing Red */
+    --bg: oklch(12% 0.01 250);
+    --surface: oklch(16% 0.015 250);
+    --surface-elevated: oklch(20% 0.02 250);
+    --fg: oklch(98% 0.005 250);
+    --fg-muted: oklch(65% 0.01 250);
+    --border: oklch(25% 0.015 250);
+    --accent: oklch(55% 0.22 25); /* Racing Red */
+    --accent-glow: oklch(55% 0.22 25 / 0.15);
+    
+    /* Typography */
+    --font-display: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Spacing & Radii */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-pill: 999px;
+    
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism */
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card {
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    text-decoration: none;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 15px oklch(55% 0.22 25 / 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px oklch(55% 0.22 25 / 0.1);
+}
+
+.btn-secondary {
+    background: var(--surface-elevated);
+    color: var(--fg);
+    border: 1px solid var(--border);
+}
+
+.stat-value {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.badge-apex { background: var(--accent); color: white; }
+.badge-diamond { background: #00e5ff; color: black; }
+.badge-platinum { background: #e0e1dd; color: black; }
+.badge-gold { background: #ffd700; color: black; }
+.badge-silver { background: #c0c0c0; color: black; }
+.badge-bronze { background: #cd7f32; color: black; }
+
+/* Filter Styles */
+.filter-group label {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.filter-group select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+}
+
+/* Utilities */
+.text-accent { color: var(--accent); }
+.text-muted { color: var(--fg-muted); }
+.uppercase { text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800; }
+
+.user-row {
+    border: 1px solid oklch(55% 0.22 25 / 0.4) !important;
+    background: oklch(55% 0.22 25 / 0.05) !important;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-up {
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
